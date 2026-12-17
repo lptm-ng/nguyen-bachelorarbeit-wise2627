@@ -1,0 +1,11 @@
+# venv
+.venv/
+
+# model build
+iupac_vit/
+
+# vscode
+.vscode/
+
+# compound images
+compound_images/
