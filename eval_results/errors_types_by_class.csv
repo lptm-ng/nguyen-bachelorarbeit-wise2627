@@ -1,0 +1,17 @@
+func_class,abnormal_brackets,truncated_or_loop_no_eos,unparsable_or_other,valid_but_wrong_structural,valid_different_formula
+alcohol,14,0,151,121,174
+aldehyde,0,0,24,31,25
+amide,22,0,217,145,278
+amine,13,0,240,149,284
+boron_selenium,1,0,17,0,20
+carboxylic_acid,14,0,180,174,279
+ester,25,0,236,175,255
+ether,5,0,176,164,192
+halogen,1,0,119,114,152
+ketone,11,1,321,167,240
+nitrile,4,0,110,112,174
+peptide,4,0,57,23,47
+phenol,9,0,95,153,169
+phosphorus,11,0,56,14,110
+sulfonyl,12,0,107,118,190
+sulfur,9,0,166,147,268

@@ -1,0 +1,6 @@
+error_type,n
+valid_different_formula,2857
+unparsable_or_other,2272
+valid_but_wrong_structural,1807
+abnormal_brackets,155
+truncated_or_loop_no_eos,1

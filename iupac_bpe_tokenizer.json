@@ -1,0 +1,3858 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": {
+    "strategy": "BatchLongest",
+    "direction": "Right",
+    "pad_to_multiple_of": null,
+    "pad_id": 0,
+    "pad_type_id": 0,
+    "pad_token": "<pad>"
+  },
+  "added_tokens": [
+    {
+      "id": 0,
+      "content": "<pad>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 1,
+      "content": "<bos>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 2,
+      "content": "<eos>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 3,
+      "content": "<unk>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    }
+  ],
+  "normalizer": null,
+  "pre_tokenizer": {
+    "type": "Sequence",
+    "pretokenizers": [
+      {
+        "type": "Split",
+        "pattern": {
+          "Regex": " "
+        },
+        "behavior": "Isolated",
+        "invert": false
+      },
+      {
+        "type": "Digits",
+        "individual_digits": true
+      },
+      {
+        "type": "Split",
+        "pattern": {
+          "Regex": "[^A-Za-z0-9 ]"
+        },
+        "behavior": "Isolated",
+        "invert": false
+      },
+      {
+        "type": "Split",
+        "pattern": {
+          "Regex": "[A-Z]"
+        },
+        "behavior": "Isolated",
+        "invert": false
+      },
+      {
+        "type": "Split",
+        "pattern": {
+          "Regex": "carbonitrile|carbaldehyde|carboxylate|carboxamide|carboxylic|phosphate|carbonyl|sulfanyl|carboxy|nitrile|sulfide|benzene|hydroxy|phospho|carbono|sulfane|nitroso|boronic|boranyl|fluoro|chloro|phenyl|butane|formyl|methyl|ethyne|amido|amide|cyano|amine|bromo|ether|nitro|cyclo|amino|hydro|cyano|imino|idene|sulfo|benzo|selen|boryl|oate|iodo|thio|oic|oxo|oxy|oxa"
+        },
+        "behavior": "Isolated",
+        "invert": false
+      }
+    ]
+  },
+  "post_processor": {
+    "type": "TemplateProcessing",
+    "single": [
+      {
+        "SpecialToken": {
+          "id": "<bos>",
+          "type_id": 0
+        }
+      },
+      {
+        "Sequence": {
+          "id": "A",
+          "type_id": 0
+        }
+      },
+      {
+        "SpecialToken": {
+          "id": "<eos>",
+          "type_id": 0
+        }
+      }
+    ],
+    "pair": [
+      {
+        "Sequence": {
+          "id": "A",
+          "type_id": 0
+        }
+      },
+      {
+        "Sequence": {
+          "id": "B",
+          "type_id": 1
+        }
+      }
+    ],
+    "special_tokens": {
+      "<bos>": {
+        "id": "<bos>",
+        "ids": [
+          1
+        ],
+        "tokens": [
+          "<bos>"
+        ]
+      },
+      "<eos>": {
+        "id": "<eos>",
+        "ids": [
+          2
+        ],
+        "tokens": [
+          "<eos>"
+        ]
+      }
+    }
+  },
+  "decoder": {
+    "type": "Fuse"
+  },
+  "model": {
+    "type": "BPE",
+    "dropout": null,
+    "unk_token": "<unk>",
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null,
+    "fuse_unk": false,
+    "byte_fallback": false,
+    "ignore_merges": false,
+    "vocab": {
+      "<pad>": 0,
+      "<bos>": 1,
+      "<eos>": 2,
+      "<unk>": 3,
+      " ": 4,
+      "\"": 5,
+      "'": 6,
+      "(": 7,
+      ")": 8,
+      ",": 9,
+      "-": 10,
+      ".": 11,
+      "0": 12,
+      "1": 13,
+      "2": 14,
+      "3": 15,
+      "4": 16,
+      "5": 17,
+      "6": 18,
+      "7": 19,
+      "8": 20,
+      "9": 21,
+      ";": 22,
+      "A": 23,
+      "B": 24,
+      "C": 25,
+      "D": 26,
+      "E": 27,
+      "F": 28,
+      "G": 29,
+      "H": 30,
+      "I": 31,
+      "J": 32,
+      "K": 33,
+      "L": 34,
+      "M": 35,
+      "N": 36,
+      "O": 37,
+      "P": 38,
+      "Q": 39,
+      "R": 40,
+      "S": 41,
+      "T": 42,
+      "U": 43,
+      "V": 44,
+      "W": 45,
+      "X": 46,
+      "Y": 47,
+      "Z": 48,
+      "[": 49,
+      "]": 50,
+      "a": 51,
+      "b": 52,
+      "c": 53,
+      "d": 54,
+      "e": 55,
+      "f": 56,
+      "g": 57,
+      "h": 58,
+      "i": 59,
+      "j": 60,
+      "k": 61,
+      "l": 62,
+      "m": 63,
+      "n": 64,
+      "o": 65,
+      "p": 66,
+      "q": 67,
+      "r": 68,
+      "s": 69,
+      "t": 70,
+      "u": 71,
+      "v": 72,
+      "w": 73,
+      "x": 74,
+      "y": 75,
+      "z": 76,
+      "yl": 77,
+      "th": 78,
+      "en": 79,
+      "eth": 80,
+      "meth": 81,
+      "ro": 82,
+      "in": 83,
+      "ph": 84,
+      "methyl": 85,
+      "phen": 86,
+      "ox": 87,
+      "id": 88,
+      "phenyl": 89,
+      "di": 90,
+      "an": 91,
+      "am": 92,
+      "ol": 93,
+      "oxy": 94,
+      "az": 95,
+      "oro": 96,
+      "ben": 97,
+      "benz": 98,
+      "ino": 99,
+      "tr": 100,
+      "ch": 101,
+      "azol": 102,
+      "ul": 103,
+      "sul": 104,
+      "sulf": 105,
+      "chl": 106,
+      "hy": 107,
+      "hyd": 108,
+      "chloro": 109,
+      "amino": 110,
+      "ac": 111,
+      "on": 112,
+      "ethyl": 113,
+      "yr": 114,
+      "ene": 115,
+      "pyr": 116,
+      "tri": 117,
+      "te": 118,
+      "ca": 119,
+      "pro": 120,
+      "prop": 121,
+      "hydro": 122,
+      "thi": 123,
+      "ine": 124,
+      "rb": 125,
+      "carb": 126,
+      "oxo": 127,
+      "one": 128,
+      "benzo": 129,
+      "ide": 130,
+      "amide": 131,
+      "im": 132,
+      "fl": 133,
+      "flu": 134,
+      "fluoro": 135,
+      "anyl": 136,
+      "sulfanyl": 137,
+      "ate": 138,
+      "idin": 139,
+      "cy": 140,
+      "lo": 141,
+      "xy": 142,
+      "hydroxy": 143,
+      "ic": 144,
+      "et": 145,
+      "acid": 146,
+      "acet": 147,
+      "idene": 148,
+      "sulfo": 149,
+      "thio": 150,
+      "clo": 151,
+      "cyclo": 152,
+      "rom": 153,
+      "propan": 154,
+      "bu": 155,
+      "but": 156,
+      "he": 157,
+      "carbox": 158,
+      "ur": 159,
+      "imid": 160,
+      "pi": 161,
+      "hex": 162,
+      "er": 163,
+      "per": 164,
+      "piper": 165,
+      "qu": 166,
+      "quin": 167,
+      "brom": 168,
+      "bromo": 169,
+      "benzene": 170,
+      "tetr": 171,
+      "thiazol": 172,
+      "carboxyl": 173,
+      "azin": 174,
+      "propyl": 175,
+      "le": 176,
+      "oxa": 177,
+      "nyl": 178,
+      "amine": 179,
+      "triazol": 180,
+      "pen": 181,
+      "pent": 182,
+      "ane": 183,
+      "il": 184,
+      "anil": 185,
+      "itri": 186,
+      "itrile": 187,
+      "tetra": 188,
+      "al": 189,
+      "idine": 190,
+      "pyrro": 191,
+      "ind": 192,
+      "de": 193,
+      "carbon": 194,
+      "quinol": 195,
+      "oyl": 196,
+      "anilino": 197,
+      "dimeth": 198,
+      "pho": 199,
+      "butyl": 200,
+      "carbam": 201,
+      "pyridin": 202,
+      "ethan": 203,
+      "enyl": 204,
+      "ea": 205,
+      "urea": 206,
+      "fur": 207,
+      "furan": 208,
+      "phth": 209,
+      "indol": 210,
+      "is": 211,
+      "imidin": 212,
+      "pyrimidin": 213,
+      "phthal": 214,
+      "imidazol": 215,
+      "pyrazol": 216,
+      "na": 217,
+      "carboxylate": 218,
+      "dione": 219,
+      "naphthal": 220,
+      "pyrrol": 221,
+      "oic": 222,
+      "diazol": 223,
+      "chrom": 224,
+      "benzyl": 225,
+      "acetyl": 226,
+      "butan": 227,
+      "hexa": 228,
+      "or": 229,
+      "azine": 230,
+      "carboxylic": 231,
+      "chromen": 232,
+      "phos": 233,
+      "carboxamide": 234,
+      "nitrile": 235,
+      "quinolin": 236,
+      "piperazin": 237,
+      "hydr": 238,
+      "carbonitrile": 239,
+      "pyrimid": 240,
+      "naphthalen": 241,
+      "thia": 242,
+      "bis": 243,
+      "piperidin": 244,
+      "ano": 245,
+      "ethanone": 246,
+      "imino": 247,
+      "methan": 248,
+      "ter": 249,
+      "hexyl": 250,
+      "quinazol": 251,
+      "acetate": 252,
+      "diaz": 253,
+      "tert": 254,
+      "pyridine": 255,
+      "pt": 256,
+      "hept": 257,
+      "pyrimidine": 258,
+      "mor": 259,
+      "phol": 260,
+      "morphol": 261,
+      "quinoline": 262,
+      "do": 263,
+      "benzimidazol": 264,
+      "penta": 265,
+      "phenol": 266,
+      "deca": 267,
+      "diethyl": 268,
+      "cyano": 269,
+      "quinazolin": 270,
+      "carbonyl": 271,
+      "oate": 272,
+      "dien": 273,
+      "phospho": 274,
+      "dec": 275,
+      "oc": 276,
+      "ep": 277,
+      "anth": 278,
+      "iso": 279,
+      "oct": 280,
+      "morpholin": 281,
+      "carbamoyl": 282,
+      "phene": 283,
+      "azinyl": 284,
+      "hydrazinyl": 285,
+      "propane": 286,
+      "acetic": 287,
+      "thiadiazol": 288,
+      "zol": 289,
+      "ido": 290,
+      "piperidine": 291,
+      "piperazine": 292,
+      "anthr": 293,
+      "carbamate": 294,
+      "ryl": 295,
+      "tetrazol": 296,
+      "pur": 297,
+      "sulfam": 298,
+      "eno": 299,
+      "pyrrolidin": 300,
+      "sulfamoyl": 301,
+      "ne": 302,
+      "triazolo": 303,
+      "pentyl": 304,
+      "diol": 305,
+      "pentan": 306,
+      "triazole": 307,
+      "ethanol": 308,
+      "thieno": 309,
+      "pyridinyl": 310,
+      "nic": 311,
+      "naphthalene": 312,
+      "pyrazole": 313,
+      "diox": 314,
+      "odo": 315,
+      "indole": 316,
+      "iodo": 317,
+      "hyde": 318,
+      "alde": 319,
+      "aldehyde": 320,
+      "aza": 321,
+      "bi": 322,
+      "pyrazolo": 323,
+      "phosph": 324,
+      "ethenyl": 325,
+      "trimeth": 326,
+      "lan": 327,
+      "diazenyl": 328,
+      "azep": 329,
+      "hepta": 330,
+      "methanone": 331,
+      "carbamo": 332,
+      "pyrrolo": 333,
+      "imido": 334,
+      "thiazole": 335,
+      "aniline": 336,
+      "triazin": 337,
+      "diazole": 338,
+      "spi": 339,
+      "spiro": 340,
+      "carbo": 341,
+      "pyrido": 342,
+      "diaza": 343,
+      "hexan": 344,
+      "butane": 345,
+      "ylethyl": 346,
+      "azo": 347,
+      "imidazo": 348,
+      "anthrac": 349,
+      "methane": 350,
+      "thiazolidin": 351,
+      "xazol": 352,
+      "tra": 353,
+      "atetra": 354,
+      "amido": 355,
+      "non": 356,
+      "pyrrole": 357,
+      "methanol": 358,
+      "hydraz": 359,
+      "benzimidazole": 360,
+      "ethane": 361,
+      "pyrrolidine": 362,
+      "decan": 363,
+      "dioxin": 364,
+      "dieth": 365,
+      "hydrazide": 366,
+      "triazine": 367,
+      "hexane": 368,
+      "carbaldehyde": 369,
+      "carbamimido": 370,
+      "purine": 371,
+      "octa": 372,
+      "imine": 373,
+      "phenanthr": 374,
+      "azatetra": 375,
+      "thiazolo": 376,
+      "ir": 377,
+      "propanoyl": 378,
+      "dodeca": 379,
+      "pyrid": 380,
+      "zole": 381,
+      "aceto": 382,
+      "imidazolidin": 383,
+      "isoquinolin": 384,
+      "anthracene": 385,
+      "pentane": 386,
+      "purin": 387,
+      "ad": 388,
+      "ant": 389,
+      "amant": 390,
+      "adamant": 391,
+      "tro": 392,
+      "morpholine": 393,
+      "phosphate": 394,
+      "isoquinoline": 395,
+      "nate": 396,
+      "pyrano": 397,
+      "azatri": 398,
+      "chromene": 399,
+      "carboxy": 400,
+      "diazin": 401,
+      "imidazole": 402,
+      "acr": 403,
+      "azepine": 404,
+      "ni": 405,
+      "nitro": 406,
+      "heptadeca": 407,
+      "pyrimido": 408,
+      "imidoyl": 409,
+      "diazep": 410,
+      "lin": 411,
+      "benzaldehyde": 412,
+      "phenanthren": 413,
+      "adamantyl": 414,
+      "ynyl": 415,
+      "inden": 416,
+      "decane": 417,
+      "diazatri": 418,
+      "decyl": 419,
+      "tride": 420,
+      "heptan": 421,
+      "quinazoline": 422,
+      "no": 423,
+      "gen": 424,
+      "for": 425,
+      "propanedi": 426,
+      "form": 427,
+      "pyridazin": 428,
+      "methanimine": 429,
+      "oride": 430,
+      "un": 431,
+      "thiadiazole": 432,
+      "oxir": 433,
+      "so": 434,
+      "nitroso": 435,
+      "lane": 436,
+      "trien": 437,
+      "os": 438,
+      "enoyl": 439,
+      "cyan": 440,
+      "octane": 441,
+      "azabi": 442,
+      "yn": 443,
+      "uro": 444,
+      "furo": 445,
+      "ylpropyl": 446,
+      "trideca": 447,
+      "diene": 448,
+      "hexadeca": 449,
+      "gu": 450,
+      "anidine": 451,
+      "guanidine": 452,
+      "chloride": 453,
+      "octan": 454,
+      "diazaspiro": 455,
+      "acridin": 456,
+      "fluor": 457,
+      "butanoyl": 458,
+      "heptyl": 459,
+      "thiadiazolo": 460,
+      "azepin": 461,
+      "osa": 462,
+      "tetraen": 463,
+      "carbazol": 464,
+      "azino": 465,
+      "thiazin": 466,
+      "nona": 467,
+      "carboximid": 468,
+      "line": 469,
+      "ylphen": 470,
+      "ylpropan": 471,
+      "xanth": 472,
+      "carbonimidoyl": 473,
+      "azir": 474,
+      "isoindol": 475,
+      "heptane": 476,
+      "nylpiperazin": 477,
+      "azepan": 478,
+      "ditert": 479,
+      "pyran": 480,
+      "epin": 481,
+      "benzhydr": 482,
+      "benzhydryl": 483,
+      "xazin": 484,
+      "triazatetra": 485,
+      "pyrazine": 486,
+      "anthracen": 487,
+      "triazino": 488,
+      "tetradeca": 489,
+      "nylpiperazine": 490,
+      "hexaene": 491,
+      "hexen": 492,
+      "fluoren": 493,
+      "nonan": 494,
+      "thiazolidine": 495,
+      "ylmeth": 496,
+      "trione": 497,
+      "octyl": 498,
+      "formyl": 499,
+      "indene": 500,
+      "naphth": 501,
+      "pyridazine": 502,
+      "phosphino": 503,
+      "diazinane": 504,
+      "tetrazatetra": 505,
+      "pheno": 506,
+      "pentaene": 507,
+      "at": 508,
+      "bor": 509,
+      "cyanat": 510,
+      "xanthen": 511,
+      "dipropyl": 512,
+      "cyanato": 513,
+      "isoindole": 514,
+      "chromeno": 515,
+      "triazatri": 516,
+      "dioxine": 517,
+      "iz": 518,
+      "tetrazole": 519,
+      "phenanthrene": 520,
+      "ylacet": 521,
+      "aziridin": 522,
+      "el": 523,
+      "sel": 524,
+      "pentaen": 525,
+      "oxirane": 526,
+      "tetraene": 527,
+      "hydrazine": 528,
+      "boro": 529,
+      "xazine": 530,
+      "pentadeca": 531,
+      "icosa": 532,
+      "carbohydrazide": 533,
+      "imidazolidine": 534,
+      "tris": 535,
+      "phthalazin": 536,
+      "diazepane": 537,
+      "nylanilino": 538,
+      "phthalazine": 539,
+      "benzylpiperidin": 540,
+      "diazepin": 541,
+      "phosphin": 542,
+      "oxiran": 543,
+      "diazinan": 544,
+      "acetohydrazide": 545,
+      "ylprop": 546,
+      "pyrazin": 547,
+      "purino": 548,
+      "azaspiro": 549,
+      "acridine": 550,
+      "sulfin": 551,
+      "dodecyl": 552,
+      "heptaen": 553,
+      "thiazine": 554,
+      "hexaen": 555,
+      "carbamodi": 556,
+      "diethylsulfamoyl": 557,
+      "xazole": 558,
+      "naphthyr": 559,
+      "dibutyl": 560,
+      "pentanedi": 561,
+      "indoliz": 562,
+      "ylpiperazin": 563,
+      "phosphinic": 564,
+      "ethylanilino": 565,
+      "triol": 566,
+      "benzylpiperazin": 567,
+      "pter": 568,
+      "ylethanone": 569,
+      "phosphane": 570,
+      "sulfinyl": 571,
+      "dibenzyl": 572,
+      "butylphen": 573,
+      "undecan": 574,
+      "phenac": 575,
+      "phenacyl": 576,
+      "ylpyridine": 577,
+      "thiepin": 578,
+      "ylbutan": 579,
+      "ylhydrazinyl": 580,
+      "nylbenz": 581,
+      "indolizine": 582,
+      "ethynyl": 583,
+      "nohydrazide": 584,
+      "ylanilino": 585,
+      "diazine": 586,
+      "ethylpiperazin": 587,
+      "pentanoyl": 588,
+      "azapenta": 589,
+      "triene": 590,
+      "thiadiazine": 591,
+      "diazatetra": 592,
+      "phenothiazin": 593,
+      "us": 594,
+      "ethylphen": 595,
+      "dodecan": 596,
+      "nylpiperidine": 597,
+      "carboximido": 598,
+      "propylcarbamoyl": 599,
+      "thiadiazin": 600,
+      "adamantane": 601,
+      "ylmethanone": 602,
+      "heptanyl": 603,
+      "dioxino": 604,
+      "yne": 605,
+      "ylethanol": 606,
+      "nonadeca": 607,
+      "yleth": 608,
+      "ylcarbamoyl": 609,
+      "dioxide": 610,
+      "dodecane": 611,
+      "phenothiazine": 612,
+      "ylsulfamoyl": 613,
+      "selen": 614,
+      "boronic": 615,
+      "ylpyrimidin": 616,
+      "nylpiperidin": 617,
+      "indazol": 618,
+      "naphthyridine": 619,
+      "pteridin": 620,
+      "hen": 621,
+      "ylacetyl": 622,
+      "sulfate": 623,
+      "ethylcarbamoyl": 624,
+      "hexazatri": 625,
+      "dioxepin": 626,
+      "heptaene": 627,
+      "pentazatetra": 628,
+      "carbamimidoyl": 629,
+      "methanimido": 630,
+      "zolidin": 631,
+      "nonyl": 632,
+      "octadec": 633,
+      "carbazole": 634,
+      "ylurea": 635,
+      "indeno": 636,
+      "selanyl": 637,
+      "henicosa": 638,
+      "nonane": 639,
+      "tridec": 640,
+      "undecane": 641,
+      "carbonate": 642,
+      "acetylanilino": 643,
+      "hexanoyl": 644,
+      "mide": 645,
+      "undeca": 646,
+      "benzazepin": 647,
+      "tetro": 648,
+      "ylmethanol": 649,
+      "enylphen": 650,
+      "ethanimid": 651,
+      "methanimid": 652,
+      "tetrazolo": 653,
+      "naphtho": 654,
+      "ylquinazolin": 655,
+      "phosphanyl": 656,
+      "nylmorpholine": 657,
+      "ylquinoline": 658,
+      "dienyl": 659,
+      "trieth": 660,
+      "indolo": 661,
+      "pyren": 662,
+      "aziridine": 663,
+      "cosa": 664,
+      "enal": 665,
+      "azet": 666,
+      "fluoride": 667,
+      "xa": 668,
+      "ylbenz": 669,
+      "pyrene": 670,
+      "butylcarbamoyl": 671,
+      "dodec": 672,
+      "isocyanato": 673,
+      "cyanate": 674,
+      "cin": 675,
+      "phenanth": 676,
+      "triazaspiro": 677,
+      "epine": 678,
+      "azepane": 679,
+      "octadecan": 680,
+      "phenanthro": 681,
+      "diazepan": 682,
+      "xanthene": 683,
+      "ylpiperazine": 684,
+      "acosa": 685,
+      "ethylpiperidin": 686,
+      "diazabi": 687,
+      "cinn": 688,
+      "yldiazenyl": 689,
+      "borane": 690,
+      "diazene": 691,
+      "undec": 692,
+      "xazepine": 693,
+      "ylmethane": 694,
+      "ethylhexyl": 695,
+      "propanal": 696,
+      "butylanilino": 697,
+      "cyanide": 698,
+      "ylphenol": 699,
+      "ulen": 700,
+      "acen": 701,
+      "triazepine": 702,
+      "carbono": 703,
+      "diethylethan": 704,
+      "ethen": 705,
+      "chlor": 706,
+      "enedi": 707,
+      "acetaldehyde": 708,
+      "naphthyridin": 709,
+      "ylbut": 710,
+      "ylchromen": 711,
+      "tetradec": 712,
+      "butyltetrazol": 713,
+      "carbodi": 714,
+      "octadeca": 715,
+      "ylethenyl": 716,
+      "diprop": 717,
+      "ann": 718,
+      "ethylethan": 719,
+      "propylchromen": 720,
+      "pyrazolidin": 721,
+      "docosa": 722,
+      "diazepine": 723,
+      "buta": 724,
+      "nylprop": 725,
+      "nylurea": 726,
+      "tetradecan": 727,
+      "alen": 728,
+      "ethanimidoyl": 729,
+      "ylpyrimidine": 730,
+      "azoc": 731,
+      "methanedi": 732,
+      "borin": 733,
+      "boranyl": 734,
+      "annulen": 735,
+      "aphth": 736,
+      "dibut": 737,
+      "propylurea": 738,
+      "tetrameth": 739,
+      "formate": 740,
+      "fluorene": 741,
+      "benzhydrylpiperazin": 742,
+      "tetrol": 743,
+      "acenaphth": 744,
+      "chlorid": 745,
+      "acenaphthyl": 746,
+      "dithi": 747,
+      "ethylbenzimidazol": 748,
+      "tetrazatri": 749,
+      "ethanimido": 750,
+      "zolo": 751,
+      "thiazinane": 752,
+      "azetidine": 753,
+      "ethene": 754,
+      "diacetyl": 755,
+      "amyl": 756,
+      "ethylbutyl": 757,
+      "phthalic": 758,
+      "octadecyl": 759,
+      "cinnamyl": 760,
+      "zin": 761,
+      "ylacetate": 762,
+      "ylimidazo": 763,
+      "hexadecyl": 764,
+      "hexyltetrazol": 765,
+      "hydrazon": 766,
+      "phenanthridin": 767,
+      "pteridine": 768,
+      "ite": 769,
+      "ry": 770,
+      "dithia": 771,
+      "chry": 772,
+      "propylacet": 773,
+      "propylquinazolin": 774,
+      "dioxepine": 775,
+      "octaene": 776,
+      "chrys": 777,
+      "diphen": 778,
+      "ethylsulfamoyl": 779,
+      "enylpyrrol": 780,
+      "hexylcarbamoyl": 781,
+      "fluoranth": 782,
+      "ethylhex": 783,
+      "icos": 784,
+      "nylethyl": 785,
+      "ethanimine": 786,
+      "hexadec": 787,
+      "hexadecan": 788,
+      "benzimidazolo": 789,
+      "diethylcarbamodi": 790,
+      "undecyl": 791,
+      "nonaene": 792,
+      "ylpiperidin": 793,
+      "ylguanidine": 794,
+      "benzazepine": 795,
+      "ethylcarbamo": 796,
+      "carboximidoyl": 797,
+      "imidate": 798,
+      "propylphen": 799
+    },
+    "merges": [
+      [
+        "y",
+        "l"
+      ],
+      [
+        "t",
+        "h"
+      ],
+      [
+        "e",
+        "n"
+      ],
+      [
+        "e",
+        "th"
+      ],
+      [
+        "m",
+        "eth"
+      ],
+      [
+        "r",
+        "o"
+      ],
+      [
+        "i",
+        "n"
+      ],
+      [
+        "p",
+        "h"
+      ],
+      [
+        "meth",
+        "yl"
+      ],
+      [
+        "ph",
+        "en"
+      ],
+      [
+        "o",
+        "x"
+      ],
+      [
+        "i",
+        "d"
+      ],
+      [
+        "phen",
+        "yl"
+      ],
+      [
+        "d",
+        "i"
+      ],
+      [
+        "a",
+        "n"
+      ],
+      [
+        "a",
+        "m"
+      ],
+      [
+        "o",
+        "l"
+      ],
+      [
+        "ox",
+        "y"
+      ],
+      [
+        "a",
+        "z"
+      ],
+      [
+        "o",
+        "ro"
+      ],
+      [
+        "b",
+        "en"
+      ],
+      [
+        "ben",
+        "z"
+      ],
+      [
+        "in",
+        "o"
+      ],
+      [
+        "t",
+        "r"
+      ],
+      [
+        "c",
+        "h"
+      ],
+      [
+        "az",
+        "ol"
+      ],
+      [
+        "u",
+        "l"
+      ],
+      [
+        "s",
+        "ul"
+      ],
+      [
+        "sul",
+        "f"
+      ],
+      [
+        "ch",
+        "l"
+      ],
+      [
+        "h",
+        "y"
+      ],
+      [
+        "hy",
+        "d"
+      ],
+      [
+        "chl",
+        "oro"
+      ],
+      [
+        "am",
+        "ino"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "o",
+        "n"
+      ],
+      [
+        "eth",
+        "yl"
+      ],
+      [
+        "y",
+        "r"
+      ],
+      [
+        "en",
+        "e"
+      ],
+      [
+        "p",
+        "yr"
+      ],
+      [
+        "tr",
+        "i"
+      ],
+      [
+        "t",
+        "e"
+      ],
+      [
+        "c",
+        "a"
+      ],
+      [
+        "p",
+        "ro"
+      ],
+      [
+        "pro",
+        "p"
+      ],
+      [
+        "hyd",
+        "ro"
+      ],
+      [
+        "th",
+        "i"
+      ],
+      [
+        "in",
+        "e"
+      ],
+      [
+        "r",
+        "b"
+      ],
+      [
+        "ca",
+        "rb"
+      ],
+      [
+        "ox",
+        "o"
+      ],
+      [
+        "on",
+        "e"
+      ],
+      [
+        "benz",
+        "o"
+      ],
+      [
+        "id",
+        "e"
+      ],
+      [
+        "am",
+        "ide"
+      ],
+      [
+        "i",
+        "m"
+      ],
+      [
+        "f",
+        "l"
+      ],
+      [
+        "fl",
+        "u"
+      ],
+      [
+        "flu",
+        "oro"
+      ],
+      [
+        "an",
+        "yl"
+      ],
+      [
+        "sulf",
+        "anyl"
+      ],
+      [
+        "a",
+        "te"
+      ],
+      [
+        "id",
+        "in"
+      ],
+      [
+        "c",
+        "y"
+      ],
+      [
+        "l",
+        "o"
+      ],
+      [
+        "x",
+        "y"
+      ],
+      [
+        "hydro",
+        "xy"
+      ],
+      [
+        "i",
+        "c"
+      ],
+      [
+        "e",
+        "t"
+      ],
+      [
+        "ac",
+        "id"
+      ],
+      [
+        "ac",
+        "et"
+      ],
+      [
+        "id",
+        "ene"
+      ],
+      [
+        "sulf",
+        "o"
+      ],
+      [
+        "thi",
+        "o"
+      ],
+      [
+        "c",
+        "lo"
+      ],
+      [
+        "cy",
+        "clo"
+      ],
+      [
+        "ro",
+        "m"
+      ],
+      [
+        "prop",
+        "an"
+      ],
+      [
+        "b",
+        "u"
+      ],
+      [
+        "bu",
+        "t"
+      ],
+      [
+        "h",
+        "e"
+      ],
+      [
+        "carb",
+        "ox"
+      ],
+      [
+        "u",
+        "r"
+      ],
+      [
+        "im",
+        "id"
+      ],
+      [
+        "p",
+        "i"
+      ],
+      [
+        "he",
+        "x"
+      ],
+      [
+        "e",
+        "r"
+      ],
+      [
+        "p",
+        "er"
+      ],
+      [
+        "pi",
+        "per"
+      ],
+      [
+        "q",
+        "u"
+      ],
+      [
+        "qu",
+        "in"
+      ],
+      [
+        "b",
+        "rom"
+      ],
+      [
+        "brom",
+        "o"
+      ],
+      [
+        "benz",
+        "ene"
+      ],
+      [
+        "te",
+        "tr"
+      ],
+      [
+        "thi",
+        "azol"
+      ],
+      [
+        "carbox",
+        "yl"
+      ],
+      [
+        "az",
+        "in"
+      ],
+      [
+        "prop",
+        "yl"
+      ],
+      [
+        "l",
+        "e"
+      ],
+      [
+        "ox",
+        "a"
+      ],
+      [
+        "n",
+        "yl"
+      ],
+      [
+        "am",
+        "ine"
+      ],
+      [
+        "tri",
+        "azol"
+      ],
+      [
+        "p",
+        "en"
+      ],
+      [
+        "pen",
+        "t"
+      ],
+      [
+        "an",
+        "e"
+      ],
+      [
+        "i",
+        "l"
+      ],
+      [
+        "an",
+        "il"
+      ],
+      [
+        "i",
+        "tri"
+      ],
+      [
+        "itri",
+        "le"
+      ],
+      [
+        "tetr",
+        "a"
+      ],
+      [
+        "a",
+        "l"
+      ],
+      [
+        "id",
+        "ine"
+      ],
+      [
+        "pyr",
+        "ro"
+      ],
+      [
+        "in",
+        "d"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "carb",
+        "on"
+      ],
+      [
+        "quin",
+        "ol"
+      ],
+      [
+        "o",
+        "yl"
+      ],
+      [
+        "anil",
+        "ino"
+      ],
+      [
+        "di",
+        "meth"
+      ],
+      [
+        "ph",
+        "o"
+      ],
+      [
+        "but",
+        "yl"
+      ],
+      [
+        "carb",
+        "am"
+      ],
+      [
+        "pyr",
+        "idin"
+      ],
+      [
+        "eth",
+        "an"
+      ],
+      [
+        "en",
+        "yl"
+      ],
+      [
+        "e",
+        "a"
+      ],
+      [
+        "ur",
+        "ea"
+      ],
+      [
+        "f",
+        "ur"
+      ],
+      [
+        "fur",
+        "an"
+      ],
+      [
+        "ph",
+        "th"
+      ],
+      [
+        "ind",
+        "ol"
+      ],
+      [
+        "i",
+        "s"
+      ],
+      [
+        "im",
+        "idin"
+      ],
+      [
+        "pyr",
+        "imidin"
+      ],
+      [
+        "phth",
+        "al"
+      ],
+      [
+        "imid",
+        "azol"
+      ],
+      [
+        "pyr",
+        "azol"
+      ],
+      [
+        "n",
+        "a"
+      ],
+      [
+        "carboxyl",
+        "ate"
+      ],
+      [
+        "di",
+        "one"
+      ],
+      [
+        "na",
+        "phthal"
+      ],
+      [
+        "pyrro",
+        "l"
+      ],
+      [
+        "o",
+        "ic"
+      ],
+      [
+        "di",
+        "azol"
+      ],
+      [
+        "ch",
+        "rom"
+      ],
+      [
+        "benz",
+        "yl"
+      ],
+      [
+        "acet",
+        "yl"
+      ],
+      [
+        "but",
+        "an"
+      ],
+      [
+        "hex",
+        "a"
+      ],
+      [
+        "o",
+        "r"
+      ],
+      [
+        "az",
+        "ine"
+      ],
+      [
+        "carboxyl",
+        "ic"
+      ],
+      [
+        "chrom",
+        "en"
+      ],
+      [
+        "pho",
+        "s"
+      ],
+      [
+        "carbox",
+        "amide"
+      ],
+      [
+        "n",
+        "itrile"
+      ],
+      [
+        "quinol",
+        "in"
+      ],
+      [
+        "piper",
+        "azin"
+      ],
+      [
+        "hyd",
+        "r"
+      ],
+      [
+        "carbon",
+        "itrile"
+      ],
+      [
+        "pyr",
+        "imid"
+      ],
+      [
+        "naphthal",
+        "en"
+      ],
+      [
+        "thi",
+        "a"
+      ],
+      [
+        "b",
+        "is"
+      ],
+      [
+        "piper",
+        "idin"
+      ],
+      [
+        "an",
+        "o"
+      ],
+      [
+        "ethan",
+        "one"
+      ],
+      [
+        "im",
+        "ino"
+      ],
+      [
+        "meth",
+        "an"
+      ],
+      [
+        "te",
+        "r"
+      ],
+      [
+        "hex",
+        "yl"
+      ],
+      [
+        "quin",
+        "azol"
+      ],
+      [
+        "acet",
+        "ate"
+      ],
+      [
+        "di",
+        "az"
+      ],
+      [
+        "ter",
+        "t"
+      ],
+      [
+        "pyr",
+        "idine"
+      ],
+      [
+        "p",
+        "t"
+      ],
+      [
+        "he",
+        "pt"
+      ],
+      [
+        "pyrimid",
+        "ine"
+      ],
+      [
+        "m",
+        "or"
+      ],
+      [
+        "ph",
+        "ol"
+      ],
+      [
+        "mor",
+        "phol"
+      ],
+      [
+        "quinol",
+        "ine"
+      ],
+      [
+        "d",
+        "o"
+      ],
+      [
+        "benz",
+        "imidazol"
+      ],
+      [
+        "pent",
+        "a"
+      ],
+      [
+        "phen",
+        "ol"
+      ],
+      [
+        "de",
+        "ca"
+      ],
+      [
+        "di",
+        "ethyl"
+      ],
+      [
+        "cy",
+        "ano"
+      ],
+      [
+        "quinazol",
+        "in"
+      ],
+      [
+        "carbon",
+        "yl"
+      ],
+      [
+        "o",
+        "ate"
+      ],
+      [
+        "di",
+        "en"
+      ],
+      [
+        "phos",
+        "pho"
+      ],
+      [
+        "de",
+        "c"
+      ],
+      [
+        "o",
+        "c"
+      ],
+      [
+        "e",
+        "p"
+      ],
+      [
+        "an",
+        "th"
+      ],
+      [
+        "is",
+        "o"
+      ],
+      [
+        "oc",
+        "t"
+      ],
+      [
+        "morphol",
+        "in"
+      ],
+      [
+        "carbam",
+        "oyl"
+      ],
+      [
+        "phen",
+        "e"
+      ],
+      [
+        "azin",
+        "yl"
+      ],
+      [
+        "hydr",
+        "azinyl"
+      ],
+      [
+        "propan",
+        "e"
+      ],
+      [
+        "acet",
+        "ic"
+      ],
+      [
+        "thia",
+        "diazol"
+      ],
+      [
+        "z",
+        "ol"
+      ],
+      [
+        "id",
+        "o"
+      ],
+      [
+        "piper",
+        "idine"
+      ],
+      [
+        "piper",
+        "azine"
+      ],
+      [
+        "anth",
+        "r"
+      ],
+      [
+        "carbam",
+        "ate"
+      ],
+      [
+        "r",
+        "yl"
+      ],
+      [
+        "tetr",
+        "azol"
+      ],
+      [
+        "p",
+        "ur"
+      ],
+      [
+        "sulf",
+        "am"
+      ],
+      [
+        "en",
+        "o"
+      ],
+      [
+        "pyrrol",
+        "idin"
+      ],
+      [
+        "sulfam",
+        "oyl"
+      ],
+      [
+        "n",
+        "e"
+      ],
+      [
+        "triazol",
+        "o"
+      ],
+      [
+        "pent",
+        "yl"
+      ],
+      [
+        "di",
+        "ol"
+      ],
+      [
+        "pent",
+        "an"
+      ],
+      [
+        "triazol",
+        "e"
+      ],
+      [
+        "ethan",
+        "ol"
+      ],
+      [
+        "thi",
+        "eno"
+      ],
+      [
+        "pyridin",
+        "yl"
+      ],
+      [
+        "n",
+        "ic"
+      ],
+      [
+        "naphthal",
+        "ene"
+      ],
+      [
+        "pyrazol",
+        "e"
+      ],
+      [
+        "di",
+        "ox"
+      ],
+      [
+        "o",
+        "do"
+      ],
+      [
+        "indol",
+        "e"
+      ],
+      [
+        "i",
+        "odo"
+      ],
+      [
+        "hyd",
+        "e"
+      ],
+      [
+        "al",
+        "de"
+      ],
+      [
+        "alde",
+        "hyde"
+      ],
+      [
+        "az",
+        "a"
+      ],
+      [
+        "b",
+        "i"
+      ],
+      [
+        "pyrazol",
+        "o"
+      ],
+      [
+        "phos",
+        "ph"
+      ],
+      [
+        "eth",
+        "enyl"
+      ],
+      [
+        "tri",
+        "meth"
+      ],
+      [
+        "l",
+        "an"
+      ],
+      [
+        "diaz",
+        "enyl"
+      ],
+      [
+        "az",
+        "ep"
+      ],
+      [
+        "hept",
+        "a"
+      ],
+      [
+        "methan",
+        "one"
+      ],
+      [
+        "carbam",
+        "o"
+      ],
+      [
+        "pyrro",
+        "lo"
+      ],
+      [
+        "imid",
+        "o"
+      ],
+      [
+        "thiazol",
+        "e"
+      ],
+      [
+        "anil",
+        "ine"
+      ],
+      [
+        "tri",
+        "azin"
+      ],
+      [
+        "diazol",
+        "e"
+      ],
+      [
+        "s",
+        "pi"
+      ],
+      [
+        "spi",
+        "ro"
+      ],
+      [
+        "carb",
+        "o"
+      ],
+      [
+        "pyr",
+        "ido"
+      ],
+      [
+        "diaz",
+        "a"
+      ],
+      [
+        "hex",
+        "an"
+      ],
+      [
+        "but",
+        "ane"
+      ],
+      [
+        "yl",
+        "ethyl"
+      ],
+      [
+        "az",
+        "o"
+      ],
+      [
+        "imid",
+        "azo"
+      ],
+      [
+        "anthr",
+        "ac"
+      ],
+      [
+        "meth",
+        "ane"
+      ],
+      [
+        "thiazol",
+        "idin"
+      ],
+      [
+        "x",
+        "azol"
+      ],
+      [
+        "tr",
+        "a"
+      ],
+      [
+        "ate",
+        "tra"
+      ],
+      [
+        "am",
+        "ido"
+      ],
+      [
+        "n",
+        "on"
+      ],
+      [
+        "pyrro",
+        "le"
+      ],
+      [
+        "methan",
+        "ol"
+      ],
+      [
+        "hydr",
+        "az"
+      ],
+      [
+        "benzimidazol",
+        "e"
+      ],
+      [
+        "eth",
+        "ane"
+      ],
+      [
+        "pyrrol",
+        "idine"
+      ],
+      [
+        "dec",
+        "an"
+      ],
+      [
+        "diox",
+        "in"
+      ],
+      [
+        "di",
+        "eth"
+      ],
+      [
+        "hydraz",
+        "ide"
+      ],
+      [
+        "tri",
+        "azine"
+      ],
+      [
+        "hex",
+        "ane"
+      ],
+      [
+        "carb",
+        "aldehyde"
+      ],
+      [
+        "carbam",
+        "imido"
+      ],
+      [
+        "pur",
+        "ine"
+      ],
+      [
+        "oct",
+        "a"
+      ],
+      [
+        "im",
+        "ine"
+      ],
+      [
+        "phen",
+        "anthr"
+      ],
+      [
+        "az",
+        "atetra"
+      ],
+      [
+        "thiazol",
+        "o"
+      ],
+      [
+        "i",
+        "r"
+      ],
+      [
+        "propan",
+        "oyl"
+      ],
+      [
+        "do",
+        "deca"
+      ],
+      [
+        "pyr",
+        "id"
+      ],
+      [
+        "zol",
+        "e"
+      ],
+      [
+        "acet",
+        "o"
+      ],
+      [
+        "imidazol",
+        "idin"
+      ],
+      [
+        "iso",
+        "quinolin"
+      ],
+      [
+        "anthrac",
+        "ene"
+      ],
+      [
+        "pent",
+        "ane"
+      ],
+      [
+        "pur",
+        "in"
+      ],
+      [
+        "a",
+        "d"
+      ],
+      [
+        "an",
+        "t"
+      ],
+      [
+        "am",
+        "ant"
+      ],
+      [
+        "ad",
+        "amant"
+      ],
+      [
+        "t",
+        "ro"
+      ],
+      [
+        "morphol",
+        "ine"
+      ],
+      [
+        "phosph",
+        "ate"
+      ],
+      [
+        "iso",
+        "quinoline"
+      ],
+      [
+        "n",
+        "ate"
+      ],
+      [
+        "pyr",
+        "ano"
+      ],
+      [
+        "aza",
+        "tri"
+      ],
+      [
+        "chrom",
+        "ene"
+      ],
+      [
+        "carb",
+        "oxy"
+      ],
+      [
+        "di",
+        "azin"
+      ],
+      [
+        "imidazol",
+        "e"
+      ],
+      [
+        "ac",
+        "r"
+      ],
+      [
+        "azep",
+        "ine"
+      ],
+      [
+        "n",
+        "i"
+      ],
+      [
+        "ni",
+        "tro"
+      ],
+      [
+        "hepta",
+        "deca"
+      ],
+      [
+        "pyrimid",
+        "o"
+      ],
+      [
+        "imid",
+        "oyl"
+      ],
+      [
+        "diaz",
+        "ep"
+      ],
+      [
+        "l",
+        "in"
+      ],
+      [
+        "benz",
+        "aldehyde"
+      ],
+      [
+        "phenanthr",
+        "en"
+      ],
+      [
+        "adamant",
+        "yl"
+      ],
+      [
+        "y",
+        "nyl"
+      ],
+      [
+        "ind",
+        "en"
+      ],
+      [
+        "dec",
+        "ane"
+      ],
+      [
+        "diaza",
+        "tri"
+      ],
+      [
+        "dec",
+        "yl"
+      ],
+      [
+        "tr",
+        "ide"
+      ],
+      [
+        "hept",
+        "an"
+      ],
+      [
+        "quinazol",
+        "ine"
+      ],
+      [
+        "n",
+        "o"
+      ],
+      [
+        "g",
+        "en"
+      ],
+      [
+        "f",
+        "or"
+      ],
+      [
+        "propane",
+        "di"
+      ],
+      [
+        "for",
+        "m"
+      ],
+      [
+        "pyrid",
+        "azin"
+      ],
+      [
+        "methan",
+        "imine"
+      ],
+      [
+        "or",
+        "ide"
+      ],
+      [
+        "u",
+        "n"
+      ],
+      [
+        "thiadiazol",
+        "e"
+      ],
+      [
+        "ox",
+        "ir"
+      ],
+      [
+        "s",
+        "o"
+      ],
+      [
+        "nitro",
+        "so"
+      ],
+      [
+        "l",
+        "ane"
+      ],
+      [
+        "tri",
+        "en"
+      ],
+      [
+        "o",
+        "s"
+      ],
+      [
+        "en",
+        "oyl"
+      ],
+      [
+        "cy",
+        "an"
+      ],
+      [
+        "oct",
+        "ane"
+      ],
+      [
+        "aza",
+        "bi"
+      ],
+      [
+        "y",
+        "n"
+      ],
+      [
+        "u",
+        "ro"
+      ],
+      [
+        "f",
+        "uro"
+      ],
+      [
+        "yl",
+        "propyl"
+      ],
+      [
+        "tride",
+        "ca"
+      ],
+      [
+        "di",
+        "ene"
+      ],
+      [
+        "hexa",
+        "deca"
+      ],
+      [
+        "g",
+        "u"
+      ],
+      [
+        "an",
+        "idine"
+      ],
+      [
+        "gu",
+        "anidine"
+      ],
+      [
+        "chl",
+        "oride"
+      ],
+      [
+        "oct",
+        "an"
+      ],
+      [
+        "diaza",
+        "spiro"
+      ],
+      [
+        "acr",
+        "idin"
+      ],
+      [
+        "flu",
+        "or"
+      ],
+      [
+        "butan",
+        "oyl"
+      ],
+      [
+        "hept",
+        "yl"
+      ],
+      [
+        "thiadiazol",
+        "o"
+      ],
+      [
+        "azep",
+        "in"
+      ],
+      [
+        "os",
+        "a"
+      ],
+      [
+        "tetra",
+        "en"
+      ],
+      [
+        "carb",
+        "azol"
+      ],
+      [
+        "az",
+        "ino"
+      ],
+      [
+        "thi",
+        "azin"
+      ],
+      [
+        "non",
+        "a"
+      ],
+      [
+        "carbox",
+        "imid"
+      ],
+      [
+        "l",
+        "ine"
+      ],
+      [
+        "yl",
+        "phen"
+      ],
+      [
+        "yl",
+        "propan"
+      ],
+      [
+        "x",
+        "anth"
+      ],
+      [
+        "carbon",
+        "imidoyl"
+      ],
+      [
+        "az",
+        "ir"
+      ],
+      [
+        "iso",
+        "indol"
+      ],
+      [
+        "hept",
+        "ane"
+      ],
+      [
+        "nyl",
+        "piperazin"
+      ],
+      [
+        "azep",
+        "an"
+      ],
+      [
+        "di",
+        "tert"
+      ],
+      [
+        "pyr",
+        "an"
+      ],
+      [
+        "ep",
+        "in"
+      ],
+      [
+        "benz",
+        "hydr"
+      ],
+      [
+        "benzhydr",
+        "yl"
+      ],
+      [
+        "x",
+        "azin"
+      ],
+      [
+        "tri",
+        "azatetra"
+      ],
+      [
+        "pyr",
+        "azine"
+      ],
+      [
+        "anthrac",
+        "en"
+      ],
+      [
+        "tri",
+        "azino"
+      ],
+      [
+        "tetra",
+        "deca"
+      ],
+      [
+        "nyl",
+        "piperazine"
+      ],
+      [
+        "hexa",
+        "ene"
+      ],
+      [
+        "hex",
+        "en"
+      ],
+      [
+        "fluor",
+        "en"
+      ],
+      [
+        "non",
+        "an"
+      ],
+      [
+        "thiazol",
+        "idine"
+      ],
+      [
+        "yl",
+        "meth"
+      ],
+      [
+        "tri",
+        "one"
+      ],
+      [
+        "oct",
+        "yl"
+      ],
+      [
+        "form",
+        "yl"
+      ],
+      [
+        "ind",
+        "ene"
+      ],
+      [
+        "na",
+        "phth"
+      ],
+      [
+        "pyrid",
+        "azine"
+      ],
+      [
+        "phosph",
+        "ino"
+      ],
+      [
+        "diazin",
+        "ane"
+      ],
+      [
+        "tetr",
+        "azatetra"
+      ],
+      [
+        "phen",
+        "o"
+      ],
+      [
+        "penta",
+        "ene"
+      ],
+      [
+        "a",
+        "t"
+      ],
+      [
+        "b",
+        "or"
+      ],
+      [
+        "cyan",
+        "at"
+      ],
+      [
+        "xanth",
+        "en"
+      ],
+      [
+        "di",
+        "propyl"
+      ],
+      [
+        "cyanat",
+        "o"
+      ],
+      [
+        "iso",
+        "indole"
+      ],
+      [
+        "chromen",
+        "o"
+      ],
+      [
+        "tri",
+        "azatri"
+      ],
+      [
+        "diox",
+        "ine"
+      ],
+      [
+        "i",
+        "z"
+      ],
+      [
+        "tetrazol",
+        "e"
+      ],
+      [
+        "phenanthr",
+        "ene"
+      ],
+      [
+        "yl",
+        "acet"
+      ],
+      [
+        "azir",
+        "idin"
+      ],
+      [
+        "e",
+        "l"
+      ],
+      [
+        "s",
+        "el"
+      ],
+      [
+        "penta",
+        "en"
+      ],
+      [
+        "oxir",
+        "ane"
+      ],
+      [
+        "tetra",
+        "ene"
+      ],
+      [
+        "hydr",
+        "azine"
+      ],
+      [
+        "b",
+        "oro"
+      ],
+      [
+        "x",
+        "azine"
+      ],
+      [
+        "penta",
+        "deca"
+      ],
+      [
+        "ic",
+        "osa"
+      ],
+      [
+        "carbo",
+        "hydrazide"
+      ],
+      [
+        "imidazol",
+        "idine"
+      ],
+      [
+        "tri",
+        "s"
+      ],
+      [
+        "phthal",
+        "azin"
+      ],
+      [
+        "diazep",
+        "ane"
+      ],
+      [
+        "nyl",
+        "anilino"
+      ],
+      [
+        "phthal",
+        "azine"
+      ],
+      [
+        "benzyl",
+        "piperidin"
+      ],
+      [
+        "diazep",
+        "in"
+      ],
+      [
+        "phosph",
+        "in"
+      ],
+      [
+        "oxir",
+        "an"
+      ],
+      [
+        "diazin",
+        "an"
+      ],
+      [
+        "aceto",
+        "hydrazide"
+      ],
+      [
+        "yl",
+        "prop"
+      ],
+      [
+        "pyr",
+        "azin"
+      ],
+      [
+        "pur",
+        "ino"
+      ],
+      [
+        "aza",
+        "spiro"
+      ],
+      [
+        "acr",
+        "idine"
+      ],
+      [
+        "sulf",
+        "in"
+      ],
+      [
+        "do",
+        "decyl"
+      ],
+      [
+        "hepta",
+        "en"
+      ],
+      [
+        "thi",
+        "azine"
+      ],
+      [
+        "hexa",
+        "en"
+      ],
+      [
+        "carbamo",
+        "di"
+      ],
+      [
+        "diethyl",
+        "sulfamoyl"
+      ],
+      [
+        "xazol",
+        "e"
+      ],
+      [
+        "naphth",
+        "yr"
+      ],
+      [
+        "di",
+        "butyl"
+      ],
+      [
+        "pentane",
+        "di"
+      ],
+      [
+        "indol",
+        "iz"
+      ],
+      [
+        "yl",
+        "piperazin"
+      ],
+      [
+        "phosphin",
+        "ic"
+      ],
+      [
+        "ethyl",
+        "anilino"
+      ],
+      [
+        "tri",
+        "ol"
+      ],
+      [
+        "benzyl",
+        "piperazin"
+      ],
+      [
+        "p",
+        "ter"
+      ],
+      [
+        "yl",
+        "ethanone"
+      ],
+      [
+        "phosph",
+        "ane"
+      ],
+      [
+        "sulfin",
+        "yl"
+      ],
+      [
+        "di",
+        "benzyl"
+      ],
+      [
+        "butyl",
+        "phen"
+      ],
+      [
+        "un",
+        "decan"
+      ],
+      [
+        "phen",
+        "ac"
+      ],
+      [
+        "phenac",
+        "yl"
+      ],
+      [
+        "yl",
+        "pyridine"
+      ],
+      [
+        "thi",
+        "epin"
+      ],
+      [
+        "yl",
+        "butan"
+      ],
+      [
+        "yl",
+        "hydrazinyl"
+      ],
+      [
+        "nyl",
+        "benz"
+      ],
+      [
+        "indoliz",
+        "ine"
+      ],
+      [
+        "eth",
+        "ynyl"
+      ],
+      [
+        "no",
+        "hydrazide"
+      ],
+      [
+        "yl",
+        "anilino"
+      ],
+      [
+        "di",
+        "azine"
+      ],
+      [
+        "ethyl",
+        "piperazin"
+      ],
+      [
+        "pentan",
+        "oyl"
+      ],
+      [
+        "aza",
+        "penta"
+      ],
+      [
+        "tri",
+        "ene"
+      ],
+      [
+        "thia",
+        "diazine"
+      ],
+      [
+        "diaz",
+        "atetra"
+      ],
+      [
+        "pheno",
+        "thiazin"
+      ],
+      [
+        "u",
+        "s"
+      ],
+      [
+        "ethyl",
+        "phen"
+      ],
+      [
+        "do",
+        "decan"
+      ],
+      [
+        "nyl",
+        "piperidine"
+      ],
+      [
+        "carbox",
+        "imido"
+      ],
+      [
+        "propyl",
+        "carbamoyl"
+      ],
+      [
+        "thia",
+        "diazin"
+      ],
+      [
+        "adamant",
+        "ane"
+      ],
+      [
+        "yl",
+        "methanone"
+      ],
+      [
+        "hept",
+        "anyl"
+      ],
+      [
+        "diox",
+        "ino"
+      ],
+      [
+        "y",
+        "ne"
+      ],
+      [
+        "yl",
+        "ethanol"
+      ],
+      [
+        "nona",
+        "deca"
+      ],
+      [
+        "yl",
+        "eth"
+      ],
+      [
+        "yl",
+        "carbamoyl"
+      ],
+      [
+        "diox",
+        "ide"
+      ],
+      [
+        "do",
+        "decane"
+      ],
+      [
+        "pheno",
+        "thiazine"
+      ],
+      [
+        "yl",
+        "sulfamoyl"
+      ],
+      [
+        "sel",
+        "en"
+      ],
+      [
+        "boro",
+        "nic"
+      ],
+      [
+        "yl",
+        "pyrimidin"
+      ],
+      [
+        "nyl",
+        "piperidin"
+      ],
+      [
+        "ind",
+        "azol"
+      ],
+      [
+        "naphthyr",
+        "idine"
+      ],
+      [
+        "pter",
+        "idin"
+      ],
+      [
+        "h",
+        "en"
+      ],
+      [
+        "yl",
+        "acetyl"
+      ],
+      [
+        "sulf",
+        "ate"
+      ],
+      [
+        "ethyl",
+        "carbamoyl"
+      ],
+      [
+        "hex",
+        "azatri"
+      ],
+      [
+        "diox",
+        "epin"
+      ],
+      [
+        "hepta",
+        "ene"
+      ],
+      [
+        "pent",
+        "azatetra"
+      ],
+      [
+        "carbam",
+        "imidoyl"
+      ],
+      [
+        "methan",
+        "imido"
+      ],
+      [
+        "zol",
+        "idin"
+      ],
+      [
+        "non",
+        "yl"
+      ],
+      [
+        "octa",
+        "dec"
+      ],
+      [
+        "carbazol",
+        "e"
+      ],
+      [
+        "yl",
+        "urea"
+      ],
+      [
+        "ind",
+        "eno"
+      ],
+      [
+        "sel",
+        "anyl"
+      ],
+      [
+        "hen",
+        "icosa"
+      ],
+      [
+        "non",
+        "ane"
+      ],
+      [
+        "tride",
+        "c"
+      ],
+      [
+        "un",
+        "decane"
+      ],
+      [
+        "carbon",
+        "ate"
+      ],
+      [
+        "acetyl",
+        "anilino"
+      ],
+      [
+        "hexan",
+        "oyl"
+      ],
+      [
+        "m",
+        "ide"
+      ],
+      [
+        "un",
+        "deca"
+      ],
+      [
+        "benz",
+        "azepin"
+      ],
+      [
+        "te",
+        "tro"
+      ],
+      [
+        "yl",
+        "methanol"
+      ],
+      [
+        "enyl",
+        "phen"
+      ],
+      [
+        "ethan",
+        "imid"
+      ],
+      [
+        "methan",
+        "imid"
+      ],
+      [
+        "tetrazol",
+        "o"
+      ],
+      [
+        "naphth",
+        "o"
+      ],
+      [
+        "yl",
+        "quinazolin"
+      ],
+      [
+        "phosph",
+        "anyl"
+      ],
+      [
+        "nyl",
+        "morpholine"
+      ],
+      [
+        "yl",
+        "quinoline"
+      ],
+      [
+        "di",
+        "enyl"
+      ],
+      [
+        "tri",
+        "eth"
+      ],
+      [
+        "indol",
+        "o"
+      ],
+      [
+        "pyr",
+        "en"
+      ],
+      [
+        "azir",
+        "idine"
+      ],
+      [
+        "c",
+        "osa"
+      ],
+      [
+        "en",
+        "al"
+      ],
+      [
+        "az",
+        "et"
+      ],
+      [
+        "flu",
+        "oride"
+      ],
+      [
+        "x",
+        "a"
+      ],
+      [
+        "yl",
+        "benz"
+      ],
+      [
+        "pyr",
+        "ene"
+      ],
+      [
+        "butyl",
+        "carbamoyl"
+      ],
+      [
+        "do",
+        "dec"
+      ],
+      [
+        "iso",
+        "cyanato"
+      ],
+      [
+        "cyan",
+        "ate"
+      ],
+      [
+        "c",
+        "in"
+      ],
+      [
+        "phen",
+        "anth"
+      ],
+      [
+        "tri",
+        "azaspiro"
+      ],
+      [
+        "ep",
+        "ine"
+      ],
+      [
+        "azep",
+        "ane"
+      ],
+      [
+        "octa",
+        "decan"
+      ],
+      [
+        "phenanth",
+        "ro"
+      ],
+      [
+        "diazep",
+        "an"
+      ],
+      [
+        "xanth",
+        "ene"
+      ],
+      [
+        "yl",
+        "piperazine"
+      ],
+      [
+        "ac",
+        "osa"
+      ],
+      [
+        "ethyl",
+        "piperidin"
+      ],
+      [
+        "diaza",
+        "bi"
+      ],
+      [
+        "cin",
+        "n"
+      ],
+      [
+        "yl",
+        "diazenyl"
+      ],
+      [
+        "bor",
+        "ane"
+      ],
+      [
+        "diaz",
+        "ene"
+      ],
+      [
+        "un",
+        "dec"
+      ],
+      [
+        "x",
+        "azepine"
+      ],
+      [
+        "yl",
+        "methane"
+      ],
+      [
+        "ethyl",
+        "hexyl"
+      ],
+      [
+        "propan",
+        "al"
+      ],
+      [
+        "butyl",
+        "anilino"
+      ],
+      [
+        "cyan",
+        "ide"
+      ],
+      [
+        "yl",
+        "phenol"
+      ],
+      [
+        "ul",
+        "en"
+      ],
+      [
+        "ac",
+        "en"
+      ],
+      [
+        "tri",
+        "azepine"
+      ],
+      [
+        "carbon",
+        "o"
+      ],
+      [
+        "diethyl",
+        "ethan"
+      ],
+      [
+        "eth",
+        "en"
+      ],
+      [
+        "chl",
+        "or"
+      ],
+      [
+        "ene",
+        "di"
+      ],
+      [
+        "acet",
+        "aldehyde"
+      ],
+      [
+        "naphthyr",
+        "idin"
+      ],
+      [
+        "yl",
+        "but"
+      ],
+      [
+        "yl",
+        "chromen"
+      ],
+      [
+        "tetra",
+        "dec"
+      ],
+      [
+        "butyl",
+        "tetrazol"
+      ],
+      [
+        "carbo",
+        "di"
+      ],
+      [
+        "octa",
+        "deca"
+      ],
+      [
+        "yl",
+        "ethenyl"
+      ],
+      [
+        "di",
+        "prop"
+      ],
+      [
+        "an",
+        "n"
+      ],
+      [
+        "ethyl",
+        "ethan"
+      ],
+      [
+        "propyl",
+        "chromen"
+      ],
+      [
+        "pyrazol",
+        "idin"
+      ],
+      [
+        "do",
+        "cosa"
+      ],
+      [
+        "diazep",
+        "ine"
+      ],
+      [
+        "but",
+        "a"
+      ],
+      [
+        "nyl",
+        "prop"
+      ],
+      [
+        "nyl",
+        "urea"
+      ],
+      [
+        "tetra",
+        "decan"
+      ],
+      [
+        "al",
+        "en"
+      ],
+      [
+        "ethan",
+        "imidoyl"
+      ],
+      [
+        "yl",
+        "pyrimidine"
+      ],
+      [
+        "az",
+        "oc"
+      ],
+      [
+        "methane",
+        "di"
+      ],
+      [
+        "bor",
+        "in"
+      ],
+      [
+        "bor",
+        "anyl"
+      ],
+      [
+        "ann",
+        "ulen"
+      ],
+      [
+        "a",
+        "phth"
+      ],
+      [
+        "di",
+        "but"
+      ],
+      [
+        "propyl",
+        "urea"
+      ],
+      [
+        "tetra",
+        "meth"
+      ],
+      [
+        "form",
+        "ate"
+      ],
+      [
+        "fluor",
+        "ene"
+      ],
+      [
+        "benzhydryl",
+        "piperazin"
+      ],
+      [
+        "tetro",
+        "l"
+      ],
+      [
+        "acen",
+        "aphth"
+      ],
+      [
+        "chlor",
+        "id"
+      ],
+      [
+        "acenaphth",
+        "yl"
+      ],
+      [
+        "di",
+        "thi"
+      ],
+      [
+        "ethyl",
+        "benzimidazol"
+      ],
+      [
+        "tetr",
+        "azatri"
+      ],
+      [
+        "ethan",
+        "imido"
+      ],
+      [
+        "zol",
+        "o"
+      ],
+      [
+        "thiazin",
+        "ane"
+      ],
+      [
+        "azet",
+        "idine"
+      ],
+      [
+        "eth",
+        "ene"
+      ],
+      [
+        "di",
+        "acetyl"
+      ],
+      [
+        "am",
+        "yl"
+      ],
+      [
+        "ethyl",
+        "butyl"
+      ],
+      [
+        "phthal",
+        "ic"
+      ],
+      [
+        "octa",
+        "decyl"
+      ],
+      [
+        "cinn",
+        "amyl"
+      ],
+      [
+        "z",
+        "in"
+      ],
+      [
+        "yl",
+        "acetate"
+      ],
+      [
+        "yl",
+        "imidazo"
+      ],
+      [
+        "hexa",
+        "decyl"
+      ],
+      [
+        "hexyl",
+        "tetrazol"
+      ],
+      [
+        "hydraz",
+        "on"
+      ],
+      [
+        "phenanthr",
+        "idin"
+      ],
+      [
+        "pter",
+        "idine"
+      ],
+      [
+        "i",
+        "te"
+      ],
+      [
+        "r",
+        "y"
+      ],
+      [
+        "di",
+        "thia"
+      ],
+      [
+        "ch",
+        "ry"
+      ],
+      [
+        "propyl",
+        "acet"
+      ],
+      [
+        "propyl",
+        "quinazolin"
+      ],
+      [
+        "diox",
+        "epine"
+      ],
+      [
+        "octa",
+        "ene"
+      ],
+      [
+        "chry",
+        "s"
+      ],
+      [
+        "di",
+        "phen"
+      ],
+      [
+        "ethyl",
+        "sulfamoyl"
+      ],
+      [
+        "enyl",
+        "pyrrol"
+      ],
+      [
+        "hexyl",
+        "carbamoyl"
+      ],
+      [
+        "fluor",
+        "anth"
+      ],
+      [
+        "ethyl",
+        "hex"
+      ],
+      [
+        "ic",
+        "os"
+      ],
+      [
+        "nyl",
+        "ethyl"
+      ],
+      [
+        "ethan",
+        "imine"
+      ],
+      [
+        "hexa",
+        "dec"
+      ],
+      [
+        "hexa",
+        "decan"
+      ],
+      [
+        "benzimidazol",
+        "o"
+      ],
+      [
+        "diethyl",
+        "carbamodi"
+      ],
+      [
+        "un",
+        "decyl"
+      ],
+      [
+        "nona",
+        "ene"
+      ],
+      [
+        "yl",
+        "piperidin"
+      ],
+      [
+        "yl",
+        "guanidine"
+      ],
+      [
+        "benz",
+        "azepine"
+      ],
+      [
+        "ethyl",
+        "carbamo"
+      ],
+      [
+        "carbox",
+        "imidoyl"
+      ],
+      [
+        "imid",
+        "ate"
+      ],
+      [
+        "propyl",
+        "phen"
+      ]
+    ]
+  }
+}
