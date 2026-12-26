@@ -1,7 +1,7 @@
 """Model Trainer: Image -> IUPAC name with pretrained Vision Transformer encoder and Transformer decoder.
 
-1. Output: 
-2. Reloadable model
+1. Output: Vision Transformer Model trained on specific IUPAC dataset
+2. Feature: Reloadable model (for evaluation)
 
 Code orientation and adaption with changes (list, details above code bits):
 * DECIMER.ai
