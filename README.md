@@ -1,13 +1,15 @@
 # Bachelorarbeit WiSe26/27
 
 Hochschule für Technik und Wirtschaft Berlin
+
 Fachbereich 4: Informatik, Kommunikation und Wirtschaft
 
 ### Thema
 **Von Bild zu IUPAC: Vision Transformer zur Generierung systematischer Bezeichnungen aus chemischen Strukturformeln**
 
-#### Zusammenfassung
+### Zusammenfassung
 Das folgende GitHub-Repo enthält die Code-Base der Bachelorarbeit. Der Verlauf von Datenbeschaffung bis zur Evaluation ist wie folgt:
+
 ![Verlaufsdiagramm](verlauf.png)
 
 ### Hinweise
