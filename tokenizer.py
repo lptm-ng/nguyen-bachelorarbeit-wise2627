@@ -89,5 +89,5 @@ if __name__ == "__main__":
         print(f"--- {split_name} ---")
         report_tokenizer(tok, names)
         lens = sorted(sum(e.attention_mask) for e in tok.encode_batch(names))
-        print(f"token length p50/p99/p99.9/max: {lens[len(lens)//2]}/{lens[int(len(lens)*.99)]} {lens[int(len(lens)*.999)]}/{lens[-1]}")
+        print(f"token length p50/p99/p99.9/max: {lens[len(lens)//2]}/{lens[int(len(lens)*.99)]}/{lens[int(len(lens)*.999)]}/{lens[-1]}")
     tok.save("iupac_bpe_tokenizer.json")

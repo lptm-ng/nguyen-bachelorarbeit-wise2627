@@ -1,6 +1,6 @@
 """Model Trainer: Image -> IUPAC name with pretrained Vision Transformer encoder and Transformer decoder.
 
-1. Output: Vision Transformer Model trained on specific IUPAC dataset
+1. Output: Vision Transformer Model trained on specific IUPAC dataset (/iupac_vit)
 2. Feature: Reloadable model (for evaluation)
 
 Code orientation and adaption with changes (list, details above code bits):
@@ -30,7 +30,7 @@ VAL_CSV = "split_sets/val.csv"
 TOKENIZER_JSON = "iupac_bpe_tokenizer.json"
 ENCODER = "google/vit-base-patch16-224-in21k"
 IMG_SIZE = 224
-MAX_LEN = 128 # longest tokenized name is 118
+MAX_LEN = 128 # longest tokenized name 131 -> next training phase: MAX_LEN = 135 --> see bachelorarbeit discussion limitation
 
 
 # decoder (DECIMER: 6 layers, 8 heads, d=512, dropout=0.1)

@@ -13,5 +13,4 @@ Das folgende GitHub-Repo enthält die Code-Base der Bachelorarbeit. Der Verlauf 
 ![Verlaufsdiagramm](verlauf.png)
 
 ### Hinweise
-Das Modell selbst ist nicht auf diesem Repo verfügbar, da dieses die Grenze der Speicherkapazitäten eines GitHub-Repos sprengt. Lokal, nach dem Trainieren (`trainer.py`), wird das Modell mit allen Parametern in `/iupac_vit` gespeichert.
-Evaluationsergebnisse sind in `/eval_results` hinterlegt.
+Das Modell selbst ist nicht auf diesem Repo verfügbar, da dieses die Grenze der Speicherkapazitäten eines GitHub-Repos sprengt. Aus diesem Grund sind die Strukturformeln der Moleküle ebenfalls nicht vorhanden. Lokal, nach dem Trainieren (`trainer.py`), wird das Modell mit allen Parametern in `/iupac_vit` gespeichert. Evaluationsergebnisse sind in `/eval_results` hinterlegt. Beispielmoleküle sind in `/example_images`.

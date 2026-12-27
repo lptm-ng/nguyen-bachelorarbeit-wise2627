@@ -36,7 +36,7 @@ TEST_CSV = "split_sets/test.csv"
 OUT_DIR = "eval_results"
 BATCH_SIZE = 100
 MAX_LEN = 128
-NUM_BEAMS = 1 # beam search
+NUM_BEAMS = 1
 N_RESAMPLES = 1000
 PAD = 0
 BOS = 1
@@ -339,7 +339,7 @@ def error_analysis(results):
     v = wrong.dropna(subset=["pred_func_class"])
     pd.crosstab(v["func_class"], v["pred_func_class"]).to_csv(f"{OUT_DIR}/errors_func_class_confusion.csv")
 
-    # examples
+    # examples (96 examples)
     sample = pd.concat([d.sample(min(len(d), 6), random_state=SEED) for _, d in wrong.groupby("func_class")])
     sample[["cid", "func_class", "true_name", "pred_name", "tanimoto", "error_type", "image_path"]].to_csv(f"{OUT_DIR}/errors_sample.csv", index=False)
     return wrong

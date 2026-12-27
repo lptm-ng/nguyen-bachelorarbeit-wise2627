@@ -1,5 +1,5 @@
 """Splitter for train, val and test splits.
-1. Uses MaxMin to pick diverse sets (diverse val/test molecules) but per functional class, so rare classes are not overshadowed or not picked at all.
+1. Uses MaxMin algorithm to pick diverse sets (diverse val/test molecules) but per functional class, so rare classes are not overshadowed or not picked at all.
 2. Picks molecules for val and test, all remaining molecules are train.
 3. Outputs train.csv, val.csv, test.csv.
 
